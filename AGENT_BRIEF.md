@@ -41,15 +41,55 @@ Web (the site in the phone's browser)
   crashes twice, or after 4 different attempts on the same blocked step.
 - Write everything under `results/<persona>/`. Nothing else.
 
-## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
-2. The persona's goal (personas.json, `goal`).
-3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast.
-4. Error and empty states: no network answer, empty lists, wrong input.
-5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
-   name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
-   each kind once, with the screens where you saw it: minor, unless it stops a task.
+## The app: Lady Radio (Florence radio station, Italian only)
+The app streams the live radio, offers on-demand episodes (podcasts from RSS
+feeds) of every show, the programme schedule, a Fantacalcio (fantasy football)
+section and push notifications. There are no accounts and no sign-up.
+Main tabs at the bottom: Home, Diretta (live), Frequenze, Contatti.
+
+On first launch a tour opens ("Benvenuto nella nuova app Lady Radio"): Iniziamo /
+Salta, then "Segui le tue trasmissioni" (tick shows), "Quali notifiche vuoi?"
+(Radiocronache delle partite, Fantacalcio, Avvisi Lady Radio), then a last screen
+that shows where to manage everything later.
+
+Phones in the cloud usually play no sound: judge playback from the screen
+(Play/Pause button, progress bar moving, mini player at the top). Do not report
+"no audio" by itself.
+
+## What to check
+1. The first-launch tour: every button visible and reachable (never hidden by the
+   home bar or Android's navigation buttons), texts not cut, choices saved.
+2. Your persona's goal (personas.json, `goal`).
+3. Following a show: the "Segui" / "Segui già" button on a show's page, the bell
+   in the schedule and podcast lists, the "Segui" button inside an episode player.
+   After following, a "PER TE" section should appear on Home with its episodes.
+4. Notifications page: the bell at the top right of Home (next to the profile
+   icon) and "Gestisci notifiche" at the bottom of Contatti. Switch categories
+   on and off, leave, come back: the choice must be kept.
+5. Live tab ("Diretta"): logo, TV/WhatsApp/share buttons, title and Play must fit
+   on one screen without scrolling. Start and stop playback.
+6. Episode player: open an episode, play it, switch tab, come back to the player:
+   the cover must stay large and the mini player must disappear on the player
+   itself. Every control must fit on one screen.
+7. Layout on THIS device: cut text, overlapping elements, buttons under the
+   notch, home bar or navigation buttons, large text sizes, dark mode contrast.
+8. Error and empty states: slow or missing network (lists that never load,
+   spinners that never stop).
+9. Accessibility: when `screen.py` ends with an `accessibility check` line
+   (controls with no name, touch targets under 48 dp / 44 pt), look at those
+   controls on the screenshot. Report each kind once, minor unless it stops a task.
+
+## Out of scope (do not do)
+- Do not send WhatsApp messages, e-mails or calls, do not share to other apps,
+  do not open the store pages. Opening the WhatsApp button once to see that it
+  reacts is enough: then come back.
+- Do not tap sponsor banners or ads.
+- If the system asks for notification permission, follow your persona
+  (allow, unless your profile says you refuse permissions).
+
+## Language of the report
+Write report.md in Italian (titles of the issues too). Keep the file names and the
+JSON keys of findings.json as specified below.
 
 ## Final report
 Write both files with the Write tool (writing through the shell is blocked).
